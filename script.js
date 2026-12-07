@@ -48,14 +48,16 @@ function shuffle(a) {
 // Суреттерді көрсету
 function art(i, baby) {
   const j = baby ? 1 : 0;
+  const img = document.createElement("img");
 
-  return `<img 
-    src="./${pictures[i][j]}.webp"
-    alt="${animals[i][j]}"
-    width="190"
-    height="129"
-    style="object-fit:cover;border-radius:12px;"
-  >`;
+  img.src = "./" + pictures[i][j] + ".webp";
+  img.alt = animals[i][j];
+  img.width = 190;
+  img.height = 129;
+  img.style.objectFit = "cover";
+  img.style.borderRadius = "12px";
+
+  return img.outerHTML;
 }
 
 // Дыбыстық эффект
