@@ -2,7 +2,7 @@ const animals=[['Түйе','Бота','camel','#c68e50'],['Сиыр','Бұзау
 const $=id=>document.getElementById(id);let mode='baby',order=[],index=0,score=0,won=false,finished=false;
 function shuffle(a){return [...a].sort(()=>0).map((v,i,arr)=>v).reduce((r,v)=>{r.splice(Math.floor(Math.random()*(r.length+1)),0,v);return r},[])}
 const pictures=[["tuye", "bota"], ["siyr", "buzau"], ["zhylky", "kulyn"], ["koi", "kozy"], ["eshki", "lak"], ["mysyk", "margau"], ["it", "kushik"], ["esek", "kodyk"], ["koyan", "kozhek"], ["ayu", "konzhyk"]];
-function art(i,baby){const j=baby?1:0;return `<img src="images/${pictures[i][j]}.webp" alt="${animals[i][j]}" width="190" height="129">`;}
+function art(i,baby){const j=baby?1:0;return `src="${pictures[i][j]}.webp" alt="${animals[i][j]}" width="190" height="129">`;}
 function sound(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(.07,c.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.1+.2);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.1);o.stop(c.currentTime+i*.1+.2)});setTimeout(()=>c.close(),700)}catch(e){}}
 function confetti(){for(let i=0;i<65;i++){const p=document.createElement('i');p.className='piece';p.style.left=Math.random()*100+'%';p.style.background=['#ffca54','#f47892','#69bf73','#76b9ff'][i%4];p.style.setProperty('--dx',(Math.random()*240-120)+'px');p.style.animationDelay=Math.random()*.4+'s';$('confetti').append(p);setTimeout(()=>p.remove(),2400)}}
 function speak(){if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance($('question').textContent);u.lang='kk-KZ';speechSynthesis.cancel();speechSynthesis.speak(u)}
